@@ -1,8 +1,12 @@
 
-
+#pragma warning(disable:4996) //Disable Warning C4996 : 'function': was declared deprecated
 #include <iostream>
 #include <iomanip>
 #include <vector>
+#include <string>
+#include <cctype>
+#include <fstream>
+#include <ctime>
 using namespace std;
 
 
@@ -400,10 +404,213 @@ void ExceptionHandling() {
 		cout << "Array Out of Bounds\n";
 	}
 }
-int main() {
 
-	ExceptionHandling();
+///#50 String Object : (Common Methods)
+void StringObject() {
+	string S1 = "My Name is Nabeh-Yosef , I Love Programming";
+	//Prints the length of the string
+	cout << S1.length() << endl;
+
+	//Returns the letter at position 3
+	cout << S1.at(3) << endl;
+	//Adds @ProgrammingAdvices to the end of string
+	 S1.append("@ProgramminAdvices");
+	cout << S1 << endl;
+
+	//inserts Ali at position 7
+	S1.insert(7, "Ali");
+	cout << S1 << endl;
+	//Prints all the next 8 letters from position 16.
+	cout << S1.substr(16, 8) << endl;
+	//Adds one character to the end of the string
+	S1.push_back('X');
+	cout << S1 << endl;
+	//Removes one character from the end of the string
+	S1.pop_back();
+	cout << S1 << endl;
+	//Finds Ali in the string
+	cout << S1.find("Ali") << endl;
+	//Finds ali in the string
+	cout << S1.find("ali") << endl;
+	if (S1.find("ali") == S1.npos)  //npos = not position
+	{
+		cout << "ali is not found";
+	}
+	//clears all string letters.
+	S1.clear();
+	cout << S1 << endl;
+}
+//=========================================================
+// //======================================================
+//#51 Some CCTYPE Funvtions 
+void CCTYPEfUNCTIONS() {
+	char x;
+	char w;
+	x = toupper('a');
+	w = tolower('B');
+	cout << "Converting a to upper case : " << x << endl;
+	cout << "Conveting B to lower case : " << w << endl;
+		// Digits(A to Z)
+		// returns zero if not, and non zero of yes
+		cout << "isupper('A') " << isupper('A') << endl;
+		// lower case (a to z)
+		// returns zero if not, and non zero of yes
+		cout << "islower('a') " << islower('a') << endl;
+		// Digits (0 to 9)
+		// returns zero if not, and non zero of yes
+		cout << "isdigit('9') " << isdigit('9') << endl;
+		// punctuation characters are !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
+		// returns zero if not, and non zero of yes
+		cout << "ispunct(';') " << ispunct(';') << endl;
+
 	
+}
+
+//#52 Write Mode : Write Data to file
+void WriteFileWriteMode() {
+	fstream MyFile;
+
+	MyFile.open("MyFile.txt", ios::out);//Write Mode
+
+	if (MyFile.is_open()) {
+		MyFile << "Hi , Nabeh" << endl;
+		MyFile << "Hi , This is second line" << endl;
+		MyFile << "Hi , This is third line" << endl;
+
+		MyFile.close();
+	}
+}
+//=========================================================
+// //======================================================
+//#53 Append Mode :Append Data To File
+void FileAppendMode() {
+	fstream MyFile;
+
+	MyFile.open("MyFile.txt" , ios::out | ios::app); //Append Mode 
+
+	if (MyFile.is_open()) {
+		MyFile << "Hi , First Line" << endl;
+		MyFile << "Hi , First Line" << endl;
+
+		MyFile.close();
+	}
+}
+//=========================================================
+// //======================================================
+//#54 Read Mode : Read Data From File (Print File Content)
+void PrintFileContent(string FileName) {
+	fstream MyFile;
+
+	MyFile.open(FileName, ios::in);//Read Mode
+
+	if (MyFile.is_open()) {
+		string Line;
+		while (getline(MyFile,Line)) {
+			cout << Line << endl;
+		}
+		MyFile.close();
+	}
+}
+//=========================================================
+// //======================================================
+//#55 Load Data From File To Vector 
+void LoadDataFromFileToVector(string FileName , vector<string> &vFileContent) {
+	fstream MyFile;
+
+	MyFile.open(FileName , ios::in);//read mode
+
+	if (MyFile.is_open()) {
+		string Line;
+
+		while (getline(MyFile, Line)) {
+			vFileContent.push_back(Line);
+		}
+	MyFile.close();
+	}
+}
+//=========================================================
+// //======================================================
+//#56 Save Vector To File
+void SaveVectorToFile(string FileName , vector<string> vFileContent) {
+	fstream MyFile;
+	MyFile.open(FileName, ios::out);//write mode
+
+	if (MyFile.is_open()) {
+		string Line;
+
+		for(string &Line : vFileContent) {
+			if (Line !="") {
+				MyFile << Line << endl;
+			}
+		}
+		MyFile.close();
+	}
+}
+//=========================================================
+// //======================================================
+//#57 Delete Record From File 
+void DeleteRecordFromFile(string FileName , string Record) {
+	vector<string> vFileContent;
+	LoadDataFromFileToVector(FileName , vFileContent);
+
+	for (string &Line :vFileContent ) {
+		if (Line==Record) {
+			Line = "";
+		}
+	}
+	SaveVectorToFile(FileName, vFileContent);
+}
+//=========================================================
+// //======================================================
+//#58 Update Record In File	
+void UpdateRecordInFile(string FileName ,string Record , string UpdateTo ) {
+	vector<string>vFileContent;
+	LoadDataFromFileToVector(FileName, vFileContent);
+
+	for (string &Line : vFileContent) {
+		if (Line == Record) {
+			Line = UpdateTo;
+		}
+	}
+	SaveVectorToFile(FileName, vFileContent);
+}
+//=========================================================
+// //======================================================
+//#59 Local/UTC DataTime
+/*
+int tm_sec; // seconds of minutes from 0 to 61
+int tm_min; // minutes of hour from 0 to 59
+int tm_hour; // hours of day from 0 to 24
+int tm_mday; // day of month from 1 to 31
+int tm_mon; // month of year from 0 to 11
+int tm_year; // year since 1900
+int tm_wday; // days since sunday
+int tm_yday; // days since January 1st
+int tm_isdst; // hours of daylight savings time
+*/
+int main() {
+	
+	time_t t = time(0); // get time now
+	char* dt = ctime(&t); // convert in string form
+	cout << "Local date and time is: " << dt << "\n";
+	// converting now to tm struct for UTC date/time
+	tm* gmtm = gmtime(&t);
+	dt = asctime(gmtm);
+	cout << "UTC date and time is: " << dt;
+
+	cout << "\n\n//======================================================\n\n";
+	time_t t = time(0); // get time now
+	tm* now = localtime(&t);
+	cout << "Year: " << now->tm_year + 1900 << endl;
+	cout << "Month: " << now->tm_mon + 1 << endl;
+ 	cout << "Day: " << now->tm_mday << endl;
+	cout << "Hour: " << now->tm_hour << endl;
+	cout << "Min: " << now->tm_min << endl;
+	cout << "Second: " << now->tm_sec << endl;
+	cout << "Week Day (Days since sunday): " << now->tm_wday << endl;
+	cout << "Year Day (Days since Jan 1st): " << now->tm_yday << endl;
+	cout << "hours of daylight savings:" << now->tm_isdst << endl;
+
 }
 
 
